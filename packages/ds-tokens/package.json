@@ -1,0 +1,12 @@
+{
+  "name": "@teknolabio/ds-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CSS custom properties and TypeScript BrandConfig for TeknolabIO landing pages.",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  }
+}

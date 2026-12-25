@@ -1,0 +1,8 @@
+---
+interface Props { id?: string }
+const { id = "ds-scene" } = Astro.props;
+---
+<div class="ds-scene">
+  <div class="ds-scene__fallback" aria-hidden="true"></div>
+  <canvas id={id} aria-hidden="true"></canvas>
+</div>

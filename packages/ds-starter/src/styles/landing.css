@@ -1,0 +1,65 @@
+@import "../../ds-tokens/src/tokens.css";
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ds-color-ink);
+  background: var(--ds-color-surface);
+  font-family: var(--ds-font-sans);
+}
+.ds-section {
+  padding: var(--ds-space-xl) var(--ds-space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.ds-hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(160deg, var(--ds-color-primary), var(--ds-color-secondary));
+}
+.ds-hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ds-hero__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--ds-color-accent) 55%, transparent), transparent 40%),
+    linear-gradient(160deg, var(--ds-color-primary), var(--ds-color-secondary));
+}
+.ds-hero__content { position: relative; z-index: 1; text-align: center; padding: var(--ds-space-lg); }
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--ds-space-lg);
+  border-radius: 999px;
+  background: var(--ds-color-accent);
+  color: #111827;
+  text-decoration: none;
+  font-weight: 600;
+}
+.ds-grid {
+  display: grid;
+  gap: var(--ds-space-md);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.ds-card {
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--ds-color-ink) 8%, transparent);
+  border-radius: 16px;
+  padding: var(--ds-space-lg);
+}
+.ds-footer {
+  padding: var(--ds-space-lg);
+  text-align: center;
+  color: var(--ds-color-muted);
+}

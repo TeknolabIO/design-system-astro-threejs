@@ -1,0 +1,10 @@
+{
+  "name": "@teknolabio/ds-custom-webgl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fully customizable vanilla JS, CSS and Three.js primitives for bespoke parallax scenes.",
+  "dependencies": {
+    "@teknolabio/ds-tokens": "file:../ds-tokens"
+  }
+}

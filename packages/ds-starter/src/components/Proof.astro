@@ -1,0 +1,16 @@
+---
+interface Metric { value: string; label: string }
+interface Props { metrics: Metric[] }
+const { metrics } = Astro.props;
+---
+<section class="ds-section" id="proof">
+  <h2>Proof</h2>
+  <div class="ds-grid">
+    {metrics.map((metric) => (
+      <article class="ds-card">
+        <strong>{metric.value}</strong>
+        <p>{metric.label}</p>
+      </article>
+    ))}
+  </div>
+</section>

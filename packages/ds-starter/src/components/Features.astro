@@ -1,0 +1,16 @@
+---
+interface Feature { title: string; body: string }
+interface Props { features: Feature[] }
+const { features } = Astro.props;
+---
+<section class="ds-section" id="features">
+  <h2>Features</h2>
+  <div class="ds-grid">
+    {features.map((feature) => (
+      <article class="ds-card">
+        <h3>{feature.title}</h3>
+        <p>{feature.body}</p>
+      </article>
+    ))}
+  </div>
+</section>

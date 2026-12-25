@@ -1,0 +1,42 @@
+---
+import Hero from "../components/Hero.astro";
+import ScrollStory from "../components/ScrollStory.astro";
+import Proof from "../components/Proof.astro";
+import Features from "../components/Features.astro";
+import Cta from "../components/Cta.astro";
+import Footer from "../components/Footer.astro";
+import { brand } from "../../brand.config.ts";
+import "../styles/landing.css";
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{brand.brandName}</title>
+  </head>
+  <body>
+    <Hero
+      brandName={brand.brandName}
+      headline="A landing page that stays readable without WebGL"
+      subhead="Configure brand basics in brand.config.ts."
+      ctaLabel="Get started"
+      ctaHref="#cta"
+    />
+    <ScrollStory chapters={[
+      { title: "Chapter one", body: "Introduce the product." },
+      { title: "Chapter two", body: "Show the change it creates." },
+      { title: "Chapter three", body: "Invite the next step." },
+    ]} />
+    <Proof metrics={[
+      { value: "3", label: "Platforms" },
+      { value: "1", label: "Brand config" },
+    ]} />
+    <Features features={[
+      { title: "Lazy WebGL", body: "Three.js loads near the hero." },
+      { title: "Fallback", body: "A CSS scene remains when WebGL is unavailable." },
+      { title: "Reduced motion", body: "Parallax stops when the user asks for less motion." },
+    ]} />
+    <Cta title="Ready to launch?" label="Contact us" href="#footer" />
+    <Footer brandName={brand.brandName} />
+  </body>
+</html>

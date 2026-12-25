@@ -1,0 +1,10 @@
+{
+  "name": "@teknolabio/ds-parallax-presets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rapid-assembly landing presets using CSS scroll-driven animations and a lightweight Three.js hero.",
+  "dependencies": {
+    "@teknolabio/ds-tokens": "file:../ds-tokens"
+  }
+}

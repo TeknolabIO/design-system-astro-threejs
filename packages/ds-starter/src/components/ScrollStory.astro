@@ -1,0 +1,16 @@
+---
+interface Chapter { title: string; body: string }
+interface Props { chapters: Chapter[] }
+const { chapters } = Astro.props;
+---
+<section class="ds-section" id="story">
+  <h2>Story</h2>
+  <div class="ds-grid">
+    {chapters.map((chapter) => (
+      <article class="ds-card">
+        <h3>{chapter.title}</h3>
+        <p>{chapter.body}</p>
+      </article>
+    ))}
+  </div>
+</section>

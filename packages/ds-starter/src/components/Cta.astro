@@ -1,0 +1,8 @@
+---
+interface Props { title: string; label: string; href: string }
+const { title, label, href } = Astro.props;
+---
+<section class="ds-section" id="cta">
+  <h2>{title}</h2>
+  <a class="ds-button" href={href}>{label}</a>
+</section>

@@ -1,0 +1,10 @@
+{
+  "name": "@teknolabio/ds-astro-three",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimalist Supercash-style Astro and Three.js tier with lazy 3D hydration and performance budgets.",
+  "dependencies": {
+    "@teknolabio/ds-tokens": "file:../ds-tokens"
+  }
+}

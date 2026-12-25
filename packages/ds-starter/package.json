@@ -1,0 +1,10 @@
+{
+  "name": "@teknolabio/ds-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Restricted Astro and Three.js parallax landing page kit configured from brand.config.ts.",
+  "dependencies": {
+    "@teknolabio/ds-tokens": "file:../ds-tokens"
+  }
+}
