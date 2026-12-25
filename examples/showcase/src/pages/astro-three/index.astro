@@ -1,0 +1,275 @@
+---
+import { brandConfigToCss, createBrandConfig } from "../../../../../packages/ds-tokens/src/index.ts";
+import "../../../../../packages/ds-tokens/src/tokens.css";
+import BrandSwitcher from "../../components/BrandSwitcher.astro";
+
+const editorialBrand = createBrandConfig({
+  brandName: "Supercash Editorial Preview",
+  primary: "#047857",
+  secondary: "#0F172A",
+  accent: "#34D399",
+});
+const brandCss = brandConfigToCss(editorialBrand);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astro + Three Editorial Tier — TeknolabIO Design System</title>
+    <style is:inline set:html={brandCss} />
+    <style>
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #060b16;
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .hero {
+        position: relative;
+        min-height: 92vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--ds-color-primary) 42%, transparent), transparent 45%),
+          radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--ds-color-accent) 26%, transparent), transparent 42%),
+          #060b16;
+      }
+      .hero canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        text-align: center;
+        padding: 2rem;
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+        color: var(--ds-color-accent);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.25rem;
+      }
+      h1 {
+        font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+        line-height: 1.05;
+        margin: 0 0 1.25rem;
+        letter-spacing: -0.03em;
+      }
+      .sub {
+        color: #cbd5e1;
+        font-size: 1.12rem;
+        line-height: 1.65;
+        margin: 0 auto 2rem;
+        max-width: 58ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.9rem;
+      }
+      .btn-primary {
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background: var(--ds-color-primary);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn-ghost {
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #f8fafc;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 5rem 1.5rem;
+      }
+      .metrics {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+      .metric {
+        padding: 1.5rem;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      .metric strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--ds-color-accent);
+        margin-bottom: 0.35rem;
+      }
+      .chapters {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      }
+      .chapter {
+        padding: 2rem;
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.85));
+        border: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      .chapter h3 {
+        margin: 0 0 0.6rem;
+        font-size: 1.25rem;
+      }
+      .chapter p {
+        margin: 0;
+        color: #cbd5e1;
+        line-height: 1.6;
+      }
+      footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        color: #64748b;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+      }
+    </style>
+  </head>
+  <body>
+    <BrandSwitcher activeTier="astro-three" packageName="ds-astro-three" />
+    <section class="hero">
+      <canvas id="editorial-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <span class="eyebrow">ds-astro-three • Minimalist Editorial</span>
+        <h1>Precision 3D storytelling with strict performance budgets.</h1>
+        <p class="sub">
+          Inspired by Supercash staging landing pages: dark editorial contrast, lazy-loaded Three.js
+          torus knot + orbital field via <code>hydrateSceneWhenVisible</code>, and capped DPR for smooth 60fps scrolling.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" href="#chapters">Read architecture</a>
+          <a class="btn-ghost" href="/astro-threejs/examples/custom-webgl/">Compare Custom WebGL →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="metrics">
+        <div class="metric"><strong>1.75x</strong><span>Desktop DPR cap (1.5x mobile)</span></div>
+        <div class="metric"><strong>180 KiB</strong><span>Three.js gzipped budget</span></div>
+        <div class="metric"><strong>200 px</strong><span>IntersectionObserver rootMargin</span></div>
+        <div class="metric"><strong>0 ms</strong><span>Blocking JS before first paint</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="chapters">
+      <div class="chapters">
+        <article class="chapter">
+          <h3>01. Budgeted Lazy Mount</h3>
+          <p><code>hydrateSceneWhenVisible</code> checks WebGL support, watches viewport proximity, and dynamically imports Three.js only when needed.</p>
+        </article>
+        <article class="chapter">
+          <h3>02. Editorial Hierarchy</h3>
+          <p>High-contrast typography sits cleanly above subtle 3D motion, keeping conversion CTAs legible on desktop and mobile.</p>
+        </article>
+        <article class="chapter">
+          <h3>03. Live Brand Tokens</h3>
+          <p>Click any brand swatch in the top bar — both CSS custom properties and the live Three.js emissive accent react immediately.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>TeknolabIO Design System • ds-astro-three interactive preview (frontend-only fictional data)</footer>
+
+    <script>
+      import { hydrateSceneWhenVisible } from "../../../../../packages/ds-astro-three/src/lazy-scene.ts";
+
+      const canvas = document.getElementById("editorial-canvas");
+      if (canvas instanceof HTMLCanvasElement) {
+        hydrateSceneWhenVisible({
+          canvas,
+          loadScene: async () => {
+            const THREE = await import("three");
+            return ({ reducedMotion, pixelRatio }) => {
+              const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+              renderer.setPixelRatio(pixelRatio);
+              const scene = new THREE.Scene();
+              const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+              camera.position.z = 5.2;
+
+              const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.36, 128, 24);
+              const knotMat = new THREE.MeshStandardMaterial({
+                color: 0x34d399,
+                wireframe: true,
+                roughness: 0.35,
+                metalness: 0.4,
+              });
+              const knot = new THREE.Mesh(knotGeo, knotMat);
+              scene.add(knot);
+
+              // Orbital particles
+              const count = 240;
+              const positions = new Float32Array(count * 3);
+              for (let i = 0; i < count; i++) {
+                const r = 2.6 + Math.random() * 2.8;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                positions[i * 3 + 2] = r * Math.cos(phi);
+              }
+              const ptsGeo = new THREE.BufferGeometry();
+              ptsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+              const ptsMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.04 });
+              const points = new THREE.Points(ptsGeo, ptsMat);
+              scene.add(points);
+
+              scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+              const dir = new THREE.DirectionalLight(0xffffff, 1.4);
+              dir.position.set(3, 4, 5);
+              scene.add(dir);
+
+              window.addEventListener("ds:brand-change", (e) => {
+                const detail = (e as CustomEvent).detail;
+                if (detail?.accent) knotMat.color.set(detail.accent);
+              });
+
+              const resize = () => {
+                const w = canvas.clientWidth || window.innerWidth;
+                const h = canvas.clientHeight || window.innerHeight;
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+              };
+              resize();
+              window.addEventListener("resize", resize);
+
+              const renderFrame = () => {
+                const scrollProgress = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.5);
+                if (!reducedMotion) {
+                  knot.rotation.y += 0.004;
+                  knot.rotation.x = 0.25 + scrollProgress * 0.9;
+                  points.rotation.y -= 0.0012;
+                }
+                renderer.render(scene, camera);
+                if (!reducedMotion) requestAnimationFrame(renderFrame);
+              };
+              renderFrame();
+            };
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+---
+import { brand } from "../../../../../packages/ds-starter/brand.config.ts";
+import { brandConfigToCss } from "../../../../../packages/ds-tokens/src/index.ts";
+import Hero from "../../../../../packages/ds-starter/src/components/Hero.astro";
+import ScrollStory from "../../../../../packages/ds-starter/src/components/ScrollStory.astro";
+import Proof from "../../../../../packages/ds-starter/src/components/Proof.astro";
+import Features from "../../../../../packages/ds-starter/src/components/Features.astro";
+import Cta from "../../../../../packages/ds-starter/src/components/Cta.astro";
+import Footer from "../../../../../packages/ds-starter/src/components/Footer.astro";
+import "../../../../../packages/ds-starter/src/styles/landing.css";
+import BrandSwitcher from "../../components/BrandSwitcher.astro";
+
+const brandCss = brandConfigToCss(brand);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starter Tier — {brand.brandName}</title>
+    <style is:inline set:html={brandCss} />
+  </head>
+  <body>
+    <BrandSwitcher activeTier="starter" packageName="ds-starter" />
+    <Hero
+      brandName={brand.brandName}
+      headline="Launch a 3D parallax landing page from one brand.config.ts"
+      subhead="Restricted & opinionated tier: ready-made sections, lazy Three.js WebGL hero, graceful CSS fallback, and zero layout boilerplate."
+      ctaLabel="Explore story chapters"
+      ctaHref="#story"
+    />
+    <ScrollStory
+      chapters={[
+        {
+          title: "1. Single Brand Contract",
+          body: "Swap primary, secondary, and accent colors in brand.config.ts — or test presets live in the top bar right now.",
+        },
+        {
+          title: "2. Lazy WebGL Hero",
+          body: "Three.js loads via dynamic import only when the hero enters the viewport, keeping initial HTML tiny and fast.",
+        },
+        {
+          title: "3. Accessible Motion",
+          body: "Users with prefers-reduced-motion receive the crisp CSS radial fallback automatically with zero WebGL overhead.",
+        },
+      ]}
+    />
+    <Proof
+      metrics={[
+        { value: "4", label: "Layered tiers" },
+        { value: "< 1.75x", label: "Pixel ratio cap" },
+        { value: "100%", label: "Static edge HTML" },
+        { value: "1 file", label: "Brand configuration" },
+      ]}
+    />
+    <Features
+      features={[
+        { title: "Opinionated Structure", body: "Hero, ScrollStory, Proof, Features, CTA, and Footer wired out of the box." },
+        { title: "CloudFront Ready", body: "Pure static output deploys to S3 + CloudFront OAC with near-zero monthly cost." },
+        { title: "Token Consistency", body: "Shares CSS custom properties with ds-tokens across every TeknolabIO product." },
+      ]}
+    />
+    <Cta
+      title="Validate the Starter tier or compare the other 3 tiers"
+      label="Next: Astro + Three Editorial →"
+      href="/astro-threejs/examples/astro-three/"
+    />
+    <Footer brandName={`${brand.brandName} • ds-starter preview`} />
+  </body>
+</html>

@@ -1,0 +1,138 @@
+---
+import "../../../../packages/ds-tokens/src/tokens.css";
+const tiers = [
+  {
+    slug: "starter",
+    pkg: "ds-starter",
+    title: "Starter Tier",
+    desc: "Restricted, opinionated single-page landing configured solely via brand.config.ts with lazy Three.js hero and CSS fallback.",
+    href: "/astro-threejs/examples/starter/",
+  },
+  {
+    slug: "astro-three",
+    pkg: "ds-astro-three",
+    title: "Astro + Three Editorial",
+    desc: "Minimalist Supercash-style dark editorial showcase with mountLazyScene, pixelRatioCap, and 3D orbital geometry.",
+    href: "/astro-threejs/examples/astro-three/",
+  },
+  {
+    slug: "custom-webgl",
+    pkg: "ds-custom-webgl",
+    title: "Custom WebGL & Parallax",
+    desc: "Bespoke Three.js camera-parallax terrain, pointer-reactive core, and multi-layer bindParallax scroll chapters.",
+    href: "/astro-threejs/examples/custom-webgl/",
+  },
+  {
+    slug: "parallax-presets",
+    pkg: "ds-parallax-presets",
+    title: "Parallax Presets",
+    desc: "CSS scroll-driven reveal animations (presets.css) paired with live orbit / grid / still 3D hero presets.",
+    href: "/astro-threejs/examples/parallax-presets/",
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astro + Three.js Examples — TeknolabIO Design System</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0b1120;
+        color: #f8fafc;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem;
+      }
+      .back {
+        display: inline-block;
+        color: #93c5fd;
+        text-decoration: none;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0 0 0.75rem;
+      }
+      .lead {
+        color: #94a3b8;
+        max-width: 68ch;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.5rem;
+        border-radius: 16px;
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 160ms ease, border-color 160ms ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #60a5fa;
+      }
+      .pkg {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 0.78rem;
+        color: #38bdf8;
+        margin-bottom: 0.6rem;
+      }
+      .card h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+      }
+      .card p {
+        margin: 0 0 1.25rem;
+        color: #cbd5e1;
+        line-height: 1.55;
+        font-size: 0.94rem;
+      }
+      .cta {
+        color: #93c5fd;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="/">← Back to Design System Portal</a>
+      <h1>Astro + Three.js Design System Examples</h1>
+      <p class="lead">
+        Interactive static landing page previews for all four TeknolabIO Astro + Three.js tiers.
+        Every example loads Three.js lazily, preserves a CSS fallback, respects <code>prefers-reduced-motion</code>,
+        and includes a live brand-color switcher.
+      </p>
+      <div class="grid">
+        {tiers.map((t) => (
+          <a class="card" href={t.href}>
+            <div>
+              <span class="pkg">{t.pkg}</span>
+              <h2>{t.title}</h2>
+              <p>{t.desc}</p>
+            </div>
+            <span class="cta">Open live example →</span>
+          </a>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

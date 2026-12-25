@@ -1,4 +1,4 @@
-@import "../../ds-tokens/src/tokens.css";
+@import "../../../ds-tokens/src/tokens.css";
 
 html { scroll-behavior: smooth; }
 body {

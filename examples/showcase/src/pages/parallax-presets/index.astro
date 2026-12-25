@@ -1,0 +1,217 @@
+---
+import { brandConfigToCss, defaultBrandConfig } from "../../../../../packages/ds-tokens/src/index.ts";
+import "../../../../../packages/ds-parallax-presets/src/presets.css";
+import BrandSwitcher from "../../components/BrandSwitcher.astro";
+
+const brandCss = brandConfigToCss(defaultBrandConfig);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parallax Presets Tier — TeknolabIO Design System</title>
+    <style is:inline set:html={brandCss} />
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .preset-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 4rem 1.5rem;
+        text-align: center;
+      }
+      .preset-hero canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .preset-hero__inner {
+        position: relative;
+        z-index: 2;
+        max-width: 720px;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 5vw, 3.6rem);
+        margin: 0 0 1rem;
+      }
+      .preset-controls {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+        padding: 0.45rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(8px);
+      }
+      .preset-btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.55rem 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: transparent;
+        color: #ffffff;
+      }
+      .preset-btn.is-active {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .band {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 4.5rem 1.5rem;
+      }
+      .cards {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 1.75rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      }
+      .card h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+      }
+      .card p {
+        margin: 0;
+        color: #475569;
+        line-height: 1.6;
+      }
+      footer {
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <BrandSwitcher activeTier="parallax-presets" packageName="ds-parallax-presets" />
+    <section class="ds-preset-hero preset-hero">
+      <canvas id="preset-canvas" aria-hidden="true"></canvas>
+      <div class="preset-hero__inner">
+        <h1>CSS Scroll-Driven Parallax + Instant 3D Hero Presets</h1>
+        <p>
+          Switch between <code>orbit</code>, <code>grid</code>, and <code>still</code> from
+          <code>getHeroPreset()</code>, then scroll down to see pure CSS <code>animation-timeline: view()</code> reveals.
+        </p>
+        <div class="preset-controls" role="group" aria-label="3D hero preset switcher">
+          <button type="button" class="preset-btn is-active" data-preset="orbit">Orbit (wireframe)</button>
+          <button type="button" class="preset-btn" data-preset="grid">Grid (solid)</button>
+          <button type="button" class="preset-btn" data-preset="still">Still (0 speed)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="cards">
+        <article class="card ds-preset-reveal">
+          <h2>Zero-JS Scroll Reveals</h2>
+          <p><code>.ds-preset-reveal</code> uses native CSS <code>animation-timeline: view()</code> with automatic fallback for older browsers.</p>
+        </article>
+        <article class="card ds-preset-reveal">
+          <h2>Deterministic 3D Presets</h2>
+          <p>Teams choose <code>orbit</code>, <code>grid</code>, or <code>still</code> without hand-tuning Three.js materials or rotation loops.</p>
+        </article>
+        <article class="card ds-preset-reveal">
+          <h2>Instant Reduced Motion</h2>
+          <p>The CSS media query disables keyframe motion cleanly, while the <code>still</code> preset holds crisp 3D geometry stationary.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="cards">
+        <article class="card ds-preset-reveal">
+          <h2>Fastest Landing Turnaround</h2>
+          <p>Ideal for campaign microsites, product announcements, and MVP validation pages on TeknolabIO domains.</p>
+        </article>
+        <article class="card ds-preset-reveal">
+          <h2>Shared Brand Tokens</h2>
+          <p>Every gradient, accent, and typography token inherits directly from <code>ds-tokens/src/tokens.css</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      TeknolabIO Design System • ds-parallax-presets interactive preview •
+      <a href="/">Return to Portal</a>
+    </footer>
+
+    <script>
+      import { getHeroPreset, type HeroPresetName } from "../../../../../packages/ds-parallax-presets/src/hero-preset.ts";
+
+      const canvas = document.getElementById("preset-canvas");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let activePreset = getHeroPreset("orbit");
+
+      const presetBtns = document.querySelectorAll<HTMLButtonElement>(".preset-btn");
+
+      if (canvas instanceof HTMLCanvasElement && !reduce) {
+        (async () => {
+          const THREE = await import("three");
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+          camera.position.z = 4.5;
+
+          const geo = new THREE.DodecahedronGeometry(1.45, 0);
+          const mat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            wireframe: activePreset.wireframe,
+            roughness: 0.3,
+            metalness: 0.2,
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          scene.add(mesh);
+
+          scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+          const light = new THREE.DirectionalLight(0xffffff, 1.4);
+          light.position.set(2, 3, 4);
+          scene.add(light);
+
+          presetBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const name = (btn.dataset.preset ?? "orbit") as HeroPresetName;
+              activePreset = getHeroPreset(name);
+              mat.wireframe = activePreset.wireframe;
+              mat.needsUpdate = true;
+              presetBtns.forEach((b) => b.classList.remove("is-active"));
+              btn.classList.add("is-active");
+            });
+          });
+
+          const resize = () => {
+            const w = canvas.clientWidth || window.innerWidth;
+            const h = canvas.clientHeight || window.innerHeight;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          };
+          resize();
+          window.addEventListener("resize", resize);
+
+          const tick = () => {
+            mesh.rotation.y += activePreset.rotationSpeed;
+            mesh.rotation.x += activePreset.rotationSpeed * 0.5;
+            renderer.render(scene, camera);
+            requestAnimationFrame(tick);
+          };
+          tick();
+        })();
+      }
+    </script>
+  </body>
+</html>

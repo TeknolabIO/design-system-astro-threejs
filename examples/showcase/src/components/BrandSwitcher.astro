@@ -1,0 +1,153 @@
+---
+interface Props {
+  activeTier: "starter" | "astro-three" | "custom-webgl" | "parallax-presets";
+  packageName: string;
+}
+const { activeTier, packageName } = Astro.props;
+
+const tiers = [
+  { id: "starter", label: "Starter", href: "/astro-threejs/examples/starter/" },
+  { id: "astro-three", label: "Astro + Three", href: "/astro-threejs/examples/astro-three/" },
+  { id: "custom-webgl", label: "Custom WebGL", href: "/astro-threejs/examples/custom-webgl/" },
+  { id: "parallax-presets", label: "Parallax Presets", href: "/astro-threejs/examples/parallax-presets/" },
+];
+
+const presets = [
+  { id: "teknolab", label: "Teknolab", primary: "#1D4ED8", secondary: "#0F766E", accent: "#F59E0B" },
+  { id: "supercash", label: "Supercash", primary: "#047857", secondary: "#0F172A", accent: "#34D399" },
+  { id: "myharness", label: "MyHarness", primary: "#4F46E5", secondary: "#0EA5E9", accent: "#F472B6" },
+  { id: "crimson", label: "Crimson", primary: "#BE123C", secondary: "#4C1D95", accent: "#FBBF24" },
+];
+---
+
+<header class="ds-showcase-bar" role="banner">
+  <div class="ds-showcase-bar__left">
+    <a class="ds-showcase-bar__portal" href="/">← Portal</a>
+    <span class="ds-showcase-bar__pkg">{packageName}</span>
+    <nav class="ds-showcase-bar__nav" aria-label="Astro Three.js tiers">
+      {tiers.map((tier) => (
+        <a
+          href={tier.href}
+          class:list={["ds-showcase-bar__link", { "is-active": tier.id === activeTier }]}
+        >
+          {tier.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+  <div class="ds-showcase-bar__swatches" role="group" aria-label="Brand color presets">
+    <span class="ds-showcase-bar__label">Brand:</span>
+    {presets.map((p, idx) => (
+      <button
+        type="button"
+        class:list={["ds-swatch", { "is-selected": idx === 0 }]}
+        title={p.label}
+        aria-label={`Apply ${p.label} brand palette`}
+        data-primary={p.primary}
+        data-secondary={p.secondary}
+        data-accent={p.accent}
+        style={`background: linear-gradient(135deg, ${p.primary}, ${p.secondary});`}
+      />
+    ))}
+  </div>
+</header>
+
+<style>
+  .ds-showcase-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+  }
+  .ds-showcase-bar__left,
+  .ds-showcase-bar__nav,
+  .ds-showcase-bar__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ds-showcase-bar__portal {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .ds-showcase-bar__portal:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .ds-showcase-bar__pkg {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+  }
+  .ds-showcase-bar__link {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .ds-showcase-bar__link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .ds-showcase-bar__link.is-active {
+    background: var(--ds-color-primary, #1d4ed8);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .ds-showcase-bar__label {
+    color: #94a3b8;
+    font-size: 0.78rem;
+  }
+  .ds-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ds-swatch.is-selected {
+    border-color: #ffffff;
+    transform: scale(1.1);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".ds-swatch");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const primary = btn.dataset.primary;
+      const secondary = btn.dataset.secondary;
+      const accent = btn.dataset.accent;
+      if (primary) root.style.setProperty("--ds-color-primary", primary);
+      if (secondary) root.style.setProperty("--ds-color-secondary", secondary);
+      if (accent) root.style.setProperty("--ds-color-accent", accent);
+      buttons.forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      window.dispatchEvent(
+        new CustomEvent("ds:brand-change", { detail: { primary, secondary, accent } })
+      );
+    });
+  });
+</script>
