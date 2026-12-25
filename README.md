@@ -28,7 +28,8 @@ The repository name uses `threejs`, matching Three.js. This repository is public
 
 - `POST /` speaks MCP Streamable HTTP (JSON-RPC 2.0).
 - `GET /health` is unauthenticated.
-- Every MCP request requires `Authorization: Bearer <token>`, compared in constant time with `MCP_BEARER_TOKEN`.
-- Missing or invalid tokens receive `401 Unauthorized`.
+- Every MCP request requires `Authorization: Bearer <token>`, compared in constant time with the token stored in SSM Parameter Store (or `MCP_BEARER_TOKEN` locally).
+- Missing or invalid tokens receive `401 Unauthorized` with `WWW-Authenticate: Bearer`; if the server has no token configured it answers `503 Service Unavailable`.
+- Client configuration template: `.mcp.json`.
 
 See `mcp-server/README.md`.

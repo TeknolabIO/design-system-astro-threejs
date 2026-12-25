@@ -16,7 +16,7 @@ export const catalog: Catalog = {
 export const handler = createLambdaHandler(catalog);
 
 const entry = process.argv[1] ?? "";
-if (entry.endsWith("index.js") || process.env.MCP_STANDALONE === "1") {
+if (!process.env.AWS_LAMBDA_FUNCTION_NAME && (entry.endsWith("index.js") || process.env.MCP_STANDALONE === "1")) {
   const port = Number(process.env.PORT ?? 8788);
   createNodeServer(catalog).listen(port, () => {
     console.log("design-system-astro-threejs MCP listening on " + port);
