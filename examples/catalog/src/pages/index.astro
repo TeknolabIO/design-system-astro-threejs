@@ -1,0 +1,579 @@
+---
+const tiers = [
+  {
+    id: "ds-astro-three",
+    name: "Astro + Three.js",
+    line: "Line A — Minimalist",
+    isDefault: true,
+    exampleHref: "/astro-threejs/examples/astro-three/",
+    summary: "Official default for single landing pages. Supercash-style dark editorial layout with lazy WebGL initialization, prefers-reduced-motion support, and automatic CSS fallback.",
+    tokens: ["--ds-primary", "--ds-secondary", "--ds-accent", "--ds-surface", "--ds-canvas"],
+  },
+  {
+    id: "ds-starter",
+    name: "Starter",
+    line: "Restricted General",
+    isDefault: false,
+    exampleHref: "/astro-threejs/examples/starter/",
+    summary: "Fixed-structure landing kit configured strictly from brand.config.ts for rapid, guarded launches.",
+    tokens: ["--ds-primary", "--ds-secondary", "--ds-surface"],
+  },
+  {
+    id: "ds-custom-webgl",
+    name: "Custom WebGL",
+    line: "Line B — Customizable",
+    isDefault: false,
+    exampleHref: "/astro-threejs/examples/custom-webgl/",
+    summary: "Composable vanilla JS, CSS, and Three.js primitives for bespoke shaders, custom geometries, and interactive scenes.",
+    tokens: ["--ds-primary", "--ds-accent", "--ds-fog-density", "--ds-camera-fov"],
+  },
+  {
+    id: "ds-parallax-presets",
+    name: "Parallax Presets",
+    line: "Line C — Rapid Assembly",
+    isDefault: false,
+    exampleHref: "/astro-threejs/examples/parallax-presets/",
+    summary: "CSS scroll-driven animations and pre-tuned hero/section parallax presets with zero heavy shader boilerplate.",
+    tokens: ["--ds-parallax-depth", "--ds-reveal-duration", "--ds-ease-out"],
+  },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astro + Three.js Component Catalog — TeknolabIO Design System</title>
+    <style>
+      :root {
+        --brand-primary: #3b82f6;
+        --brand-secondary: #14b8a6;
+        --brand-accent: #a855f7;
+        --bg: #07090f;
+        --surface: #0f1420;
+        --surface-2: #161d2e;
+        --border: rgba(148, 163, 184, 0.18);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(7, 9, 15, 0.85);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .badge-default {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+        color: #93c5fd;
+        border: 1px solid color-mix(in srgb, var(--brand-primary) 55%, transparent);
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        margin-left: 16px;
+      }
+      nav a:hover { color: var(--text); }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 64px;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 900px) {
+        main { grid-template-columns: 1fr; }
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .knobs {
+        position: sticky;
+        top: 76px;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .knobs h2, .section-title {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      .knob-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.85rem;
+      }
+      .knob-row label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      .knob-row input[type="range"],
+      .knob-row select,
+      .knob-row input[type="text"] {
+        width: 100%;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+      }
+      .color-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .color-pill {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .color-pill[data-active="true"] {
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 1px var(--brand-primary);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+      .stage-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .canvas-stage {
+        position: relative;
+        height: 360px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--brand-primary) 28%, transparent), transparent 60%),
+                    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--brand-secondary) 24%, transparent), transparent 55%),
+                    #05070d;
+      }
+      #three-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .stage-overlay {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .stage-overlay h1 {
+        margin: 8px 0 6px;
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        letter-spacing: -0.02em;
+      }
+      .stage-overlay p {
+        margin: 0;
+        max-width: 540px;
+        color: #cbd5e1;
+      }
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        pointer-events: auto;
+      }
+      .btn-primary {
+        background: var(--brand-primary);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.88rem;
+      }
+      .btn-ghost {
+        background: rgba(15, 20, 32, 0.72);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        font-size: 0.88rem;
+      }
+      .token-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface-2);
+      }
+      .swatch-color { height: 52px; }
+      .swatch-meta { padding: 8px 10px; font-size: 0.78rem; }
+      .swatch-meta code { color: var(--muted); font-size: 0.72rem; }
+      .tier-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .tier-card {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tier-card.is-default {
+        border-color: color-mix(in srgb, var(--brand-primary) 65%, transparent);
+      }
+      .tier-card h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .tier-card p { margin: 0; font-size: 0.85rem; color: var(--muted); flex: 1; }
+      .token-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .token-tag {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: rgba(148, 163, 184, 0.12);
+        color: #cbd5e1;
+      }
+      .fallback-banner {
+        display: none;
+        position: absolute;
+        bottom: 14px;
+        right: 16px;
+        z-index: 3;
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 20, 32, 0.88);
+        border: 1px solid var(--border);
+        color: #fbbf24;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand-title">
+        <span>TeknolabIO Astro + Three.js Component Catalog</span>
+        <span class="badge-default">Default: ds-astro-three</span>
+      </div>
+      <nav>
+        <a href="/">Portal Home</a>
+        <a href="/astro-threejs/examples/">All Landing Examples</a>
+        <a href="/flutter/widgetbook/">Flutter Widgetbooks</a>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="panel knobs">
+        <h2>Interactive Knobs</h2>
+
+        <div class="knob-row">
+          <label><span>Brand Preset</span></label>
+          <div class="color-pills" id="brand-pills">
+            <button class="color-pill" data-active="true" data-primary="#3b82f6" data-secondary="#14b8a6" data-accent="#a855f7">
+              <span class="dot" style="background:#3b82f6"></span>Cobalt
+            </button>
+            <button class="color-pill" data-primary="#10b981" data-secondary="#06b6d4" data-accent="#34d399">
+              <span class="dot" style="background:#10b981"></span>Emerald
+            </button>
+            <button class="color-pill" data-primary="#f59e0b" data-secondary="#ef4444" data-accent="#fbbf24">
+              <span class="dot" style="background:#f59e0b"></span>Amber
+            </button>
+            <button class="color-pill" data-primary="#8b5cf6" data-secondary="#ec4899" data-accent="#c084fc">
+              <span class="dot" style="background:#8b5cf6"></span>Violet
+            </button>
+          </div>
+        </div>
+
+        <div class="knob-row">
+          <label for="knob-headline"><span>Hero Headline</span></label>
+          <input id="knob-headline" type="text" value="Editorial WebGL, built on tokens." />
+        </div>
+
+        <div class="knob-row">
+          <label for="knob-preset"><span>Parallax / Geometry Preset</span></label>
+          <select id="knob-preset">
+            <option value="torus">ds-astro-three — Torus Knot (Default)</option>
+            <option value="icosahedron">ds-custom-webgl — Wireframe Icosahedron</option>
+            <option value="particles">ds-parallax-presets — Orbital Field</option>
+          </select>
+        </div>
+
+        <div class="knob-row">
+          <label for="knob-speed"><span>Rotation / Parallax Depth</span><span id="knob-speed-val">1.0x</span></label>
+          <input id="knob-speed" type="range" min="0" max="2.5" step="0.1" value="1.0" />
+        </div>
+
+        <div class="knob-row">
+          <label>
+            <span>Simulate CSS Fallback (No WebGL / Reduced Motion)</span>
+            <input id="knob-fallback" type="checkbox" />
+          </label>
+        </div>
+      </aside>
+
+      <div class="stage-stack">
+        <section class="canvas-stage" id="hero-stage">
+          <canvas id="three-canvas"></canvas>
+          <div class="fallback-banner" id="fallback-banner">CSS Fallback Active (WebGL paused)</div>
+          <div class="stage-overlay">
+            <div>
+              <span class="badge-default">Live Three.js + CSS Token Stage</span>
+              <h1 id="stage-headline">Editorial WebGL, built on tokens.</h1>
+              <p>Tweak brand presets, geometry presets, parallax depth, or toggle CSS fallback mode to validate accessibility baselines across all Astro + Three.js tiers.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn-primary" href="/astro-threejs/examples/astro-three/">Open Default Example (ds-astro-three)</a>
+              <a class="btn-ghost" href="/astro-threejs/examples/">Compare All 4 Tiers</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">Shared Design Tokens (ds-tokens)</h2>
+          <div class="token-grid" id="token-grid">
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--brand-primary)"></div>
+              <div class="swatch-meta"><strong>Primary</strong><br /><code>--brand-primary</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--brand-secondary)"></div>
+              <div class="swatch-meta"><strong>Secondary</strong><br /><code>--brand-secondary</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--brand-accent)"></div>
+              <div class="swatch-meta"><strong>Accent</strong><br /><code>--brand-accent</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--surface)"></div>
+              <div class="swatch-meta"><strong>Surface</strong><br /><code>--surface</code></div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-color" style="background: var(--bg)"></div>
+              <div class="swatch-meta"><strong>Canvas</strong><br /><code>--bg</code></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">All Astro + Three.js Tiers</h2>
+          <div class="tier-grid">
+            {tiers.map((tier) => (
+              <article class={tier.isDefault ? "tier-card is-default" : "tier-card"}>
+                <h3>
+                  <span>{tier.name}</span>
+                  {tier.isDefault && <span class="badge-default">Default</span>}
+                </h3>
+                <div style="font-size:0.78rem;color:#94a3b8;"><code>{tier.id}</code> • {tier.line}</div>
+                <p>{tier.summary}</p>
+                <div class="token-tags">
+                  {tier.tokens.map((tok) => <span class="token-tag">{tok}</span>)}
+                </div>
+                <a class="btn-ghost" style="text-align:center;margin-top:6px;" href={tier.exampleHref}>
+                  Launch {tier.id} Example →
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      import * as THREE from "three";
+
+      const canvas = document.getElementById("three-canvas") as HTMLCanvasElement;
+      const stage = document.getElementById("hero-stage") as HTMLElement;
+      const fallbackBanner = document.getElementById("fallback-banner") as HTMLElement;
+      const headlineInput = document.getElementById("knob-headline") as HTMLInputElement;
+      const stageHeadline = document.getElementById("stage-headline") as HTMLElement;
+      const presetSelect = document.getElementById("knob-preset") as HTMLSelectElement;
+      const speedInput = document.getElementById("knob-speed") as HTMLInputElement;
+      const speedVal = document.getElementById("knob-speed-val") as HTMLElement;
+      const fallbackToggle = document.getElementById("knob-fallback") as HTMLInputElement;
+      const pills = document.querySelectorAll<HTMLButtonElement>(".color-pill");
+
+      let currentColor = "#3b82f6";
+      let speed = 1.0;
+      let fallbackMode = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      fallbackToggle.checked = fallbackMode;
+
+      let renderer: THREE.WebGLRenderer | null = null;
+      let scene: THREE.Scene | null = null;
+      let camera: THREE.PerspectiveCamera | null = null;
+      let activeObject: THREE.Object3D | null = null;
+
+      function buildObject(preset: string, hex: string): THREE.Object3D {
+        const color = new THREE.Color(hex);
+        if (preset === "icosahedron") {
+          const geo = new THREE.IcosahedronGeometry(1.5, 1);
+          const mat = new THREE.MeshStandardMaterial({ color, wireframe: true, emissive: color, emissiveIntensity: 0.25 });
+          return new THREE.Mesh(geo, mat);
+        }
+        if (preset === "particles") {
+          const count = 420;
+          const pos = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const r = 1.2 + Math.random() * 1.8;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+            pos[i * 3 + 2] = r * Math.cos(phi);
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          const mat = new THREE.PointsMaterial({ color, size: 0.055 });
+          return new THREE.Points(geo, mat);
+        }
+        const geo = new THREE.TorusKnotGeometry(1.05, 0.34, 120, 20);
+        const mat = new THREE.MeshStandardMaterial({ color, metalness: 0.45, roughness: 0.25 });
+        return new THREE.Mesh(geo, mat);
+      }
+
+      function initThree() {
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          scene = new THREE.Scene();
+          camera = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 100);
+          camera.position.set(0, 0, 4.4);
+          const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+          keyLight.position.set(3, 4, 5);
+          const amb = new THREE.AmbientLight(0xffffff, 0.7);
+          scene.add(keyLight, amb);
+          replaceObject();
+          resize();
+          window.addEventListener("resize", resize);
+          loop();
+        } catch {
+          fallbackMode = true;
+          fallbackToggle.checked = true;
+          applyFallbackUI();
+        }
+      }
+
+      function replaceObject() {
+        if (!scene) return;
+        if (activeObject) scene.remove(activeObject);
+        activeObject = buildObject(presetSelect.value, currentColor);
+        scene.add(activeObject);
+      }
+
+      function resize() {
+        if (!renderer || !camera) return;
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+
+      function applyFallbackUI() {
+        canvas.style.opacity = fallbackMode ? "0" : "1";
+        fallbackBanner.style.display = fallbackMode ? "inline-block" : "none";
+      }
+
+      function loop() {
+        requestAnimationFrame(loop);
+        if (!renderer || !scene || !camera || !activeObject || fallbackMode) return;
+        activeObject.rotation.x += 0.005 * speed;
+        activeObject.rotation.y += 0.009 * speed;
+        renderer.render(scene, camera);
+      }
+
+      headlineInput.addEventListener("input", () => {
+        stageHeadline.textContent = headlineInput.value || "Editorial WebGL, built on tokens.";
+      });
+      presetSelect.addEventListener("change", replaceObject);
+      speedInput.addEventListener("input", () => {
+        speed = parseFloat(speedInput.value);
+        speedVal.textContent = speed.toFixed(1) + "x";
+      });
+      fallbackToggle.addEventListener("change", () => {
+        fallbackMode = fallbackToggle.checked;
+        applyFallbackUI();
+      });
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          pills.forEach((p) => p.removeAttribute("data-active"));
+          pill.setAttribute("data-active", "true");
+          const p = pill.dataset.primary || "#3b82f6";
+          const s = pill.dataset.secondary || "#14b8a6";
+          const a = pill.dataset.accent || "#a855f7";
+          document.documentElement.style.setProperty("--brand-primary", p);
+          document.documentElement.style.setProperty("--brand-secondary", s);
+          document.documentElement.style.setProperty("--brand-accent", a);
+          currentColor = p;
+          replaceObject();
+        });
+      });
+
+      initThree();
+      applyFallbackUI();
+    </script>
+  </body>
+</html>

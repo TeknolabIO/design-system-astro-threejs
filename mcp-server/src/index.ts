@@ -4,11 +4,14 @@ export const catalog: Catalog = {
   name: "design-system-astro-threejs",
   endpoint: "/design-system-astro-threejs",
   kind: "astro",
+  defaultTier: "ds-astro-three",
+  defaultRule:
+    "When the user asks to build a single landing page or website without specifying a design-system tier (or when inferred from conversation context), default to ds-astro-three together with ds-tokens.",
   packages: [
     { id: "ds-tokens", tier: "shared", line: "all", path: "packages/ds-tokens", summary: "CSS custom properties and TypeScript BrandConfig." },
-    { id: "ds-starter", tier: "restricted", line: "general", path: "packages/ds-starter", summary: "Opinionated Astro and Three.js landing kit." },
-    { id: "ds-astro-three", tier: "minimalist", line: "A", path: "packages/ds-astro-three", summary: "Supercash-style modular Astro and Three.js components." },
-    { id: "ds-custom-webgl", tier: "customizable", line: "B", path: "packages/ds-custom-webgl", summary: "Vanilla JS, CSS and Three.js primitives." },
+    { id: "ds-astro-three", tier: "minimalist", line: "A", path: "packages/ds-astro-three", summary: "Official default. Supercash-style dark editorial Astro and Three.js modular components with lazy WebGL and CSS fallback.", default: true },
+    { id: "ds-starter", tier: "restricted", line: "general", path: "packages/ds-starter", summary: "Opinionated restricted Astro and Three.js landing kit." },
+    { id: "ds-custom-webgl", tier: "customizable", line: "B", path: "packages/ds-custom-webgl", summary: "Vanilla JS, CSS and Three.js primitives for bespoke 3D scenes." },
     { id: "ds-parallax-presets", tier: "rapid", line: "C", path: "packages/ds-parallax-presets", summary: "CSS scroll-driven animations and hero presets." },
   ],
 };
