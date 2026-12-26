@@ -2,6 +2,7 @@ import { createLambdaHandler, createNodeServer, type Catalog } from "./mcp.js";
 
 export const catalog: Catalog = {
   name: "design-system-astro-threejs",
+  title: "TeknolabIO - Astro+Threejs Design System",
   endpoint: "/design-system-astro-threejs",
   kind: "astro",
   defaultTier: "ds-astro-three",
